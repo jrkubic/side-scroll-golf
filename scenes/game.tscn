@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="game_script"]
 [ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="ball_scene"]
 [ext_resource type="Script" path="res://scripts/shot_controller.gd" id="shot_script"]
 [ext_resource type="Script" path="res://scripts/camera_controller.gd" id="camera_script"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="hud_script"]
+[ext_resource type="Script" path="res://scripts/ui/power_meter.gd" id="power_script"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("game_script")
@@ -19,3 +21,35 @@ script = ExtResource("shot_script")
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 script = ExtResource("camera_script")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HUDControl" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("hud_script")
+
+[node name="HoleLabel" type="Label" parent="HUD/HUDControl"]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 100.0
+offset_bottom = 14.0
+text = "Hole 1"
+
+[node name="StrokeLabel" type="Label" parent="HUD/HUDControl"]
+offset_left = 180.0
+offset_top = 2.0
+offset_right = 316.0
+offset_bottom = 14.0
+horizontal_alignment = 2
+text = "Strokes: 0  |  Par: 3"
+
+[node name="PowerMeter" type="Control" parent="HUD"]
+offset_left = 4.0
+offset_top = 120.0
+offset_right = 12.0
+offset_bottom = 170.0
+script = ExtResource("power_script")

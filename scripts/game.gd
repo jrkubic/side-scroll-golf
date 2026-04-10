@@ -7,6 +7,8 @@ extends Node2D
 @onready var shot_controller: Node2D = $ShotController
 @onready var hole_container: Node2D = $HoleContainer
 @onready var camera: Camera2D = $Camera2D
+@onready var hud: Control = $HUD/HUDControl
+@onready var power_meter: Control = $HUD/PowerMeter
 
 var current_hole: Node2D = null
 var stroke_count: int = 0
@@ -61,9 +63,22 @@ func _load_hole(index: int) -> void:
 	# Start aiming
 	shot_controller.activate(ball.global_position)
 
+	# Update HUD
+	hud.update_hole(current_hole_index + 1, current_hole.par)
+	hud.update_strokes(stroke_count, current_hole.par)
+
+
+func _process(_delta: float) -> void:
+	if shot_controller.is_active and shot_controller.is_charging:
+		power_meter.show_meter()
+		power_meter.set_power(shot_controller.get_power_ratio())
+	else:
+		power_meter.hide_meter()
+
 
 func _on_shot_taken(direction: Vector2, power: float) -> void:
 	stroke_count += 1
+	hud.update_strokes(stroke_count, current_hole.par)
 	ball.hit(direction, power)
 
 
