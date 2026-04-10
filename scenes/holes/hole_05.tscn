@@ -1,0 +1,104 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
+[ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
+[ext_resource type="Script" path="res://scripts/hazard.gd" id="hazard_script"]
+[ext_resource type="PhysicsMaterial" path="res://assets/physics/bouncy.tres" id="bouncy_mat"]
+[ext_resource type="PhysicsMaterial" path="res://assets/physics/sand.tres" id="sand_mat"]
+
+[sub_resource type="CircleShape2D" id="target_shape"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(6, 40)
+
+[sub_resource type="RectangleShape2D" id="green_shape"]
+size = Vector2(60, 6)
+
+[sub_resource type="RectangleShape2D" id="sand_area_shape"]
+size = Vector2(50, 8)
+
+[sub_resource type="RectangleShape2D" id="oob_shape"]
+size = Vector2(600, 20)
+
+[node name="Hole05" type="Node2D"]
+script = ExtResource("hole_script")
+par = 5
+camera_left = 0
+camera_top = 0
+camera_right = 600
+camera_bottom = 180
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(30, 145)
+
+[node name="Sky" type="Polygon2D" parent="."]
+color = Color(0.6, 0.5, 0.7, 1)
+polygon = PackedVector2Array(0, 0, 600, 0, 600, 180, 0, 180)
+
+[node name="GroundLeft" type="StaticBody2D" parent="."]
+
+[node name="GroundLeftCollision" type="CollisionPolygon2D" parent="GroundLeft"]
+polygon = PackedVector2Array(0, 155, 150, 150, 150, 180, 0, 180)
+
+[node name="GroundLeftVisual" type="Polygon2D" parent="GroundLeft"]
+color = Color(0.2, 0.55, 0.2, 1)
+polygon = PackedVector2Array(0, 155, 150, 150, 150, 180, 0, 180)
+
+[node name="SandTrap" type="StaticBody2D" parent="."]
+position = Vector2(200, 155)
+physics_material_override = ExtResource("sand_mat")
+
+[node name="SandCollision" type="CollisionShape2D" parent="SandTrap"]
+shape = SubResource("sand_area_shape")
+
+[node name="SandVisual" type="Polygon2D" parent="SandTrap"]
+color = Color(0.85, 0.75, 0.5, 1)
+polygon = PackedVector2Array(-25, -4, 25, -4, 25, 4, -25, 4)
+
+[node name="BouncyWallLeft" type="StaticBody2D" parent="."]
+position = Vector2(300, 130)
+physics_material_override = ExtResource("bouncy_mat")
+
+[node name="WallCollision" type="CollisionShape2D" parent="BouncyWallLeft"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisual" type="Polygon2D" parent="BouncyWallLeft"]
+color = Color(1.0, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-3, -20, 3, -20, 3, 20, -3, 20)
+
+[node name="BouncyWallRight" type="StaticBody2D" parent="."]
+position = Vector2(400, 130)
+physics_material_override = ExtResource("bouncy_mat")
+
+[node name="WallCollision" type="CollisionShape2D" parent="BouncyWallRight"]
+shape = SubResource("wall_shape")
+
+[node name="WallVisual" type="Polygon2D" parent="BouncyWallRight"]
+color = Color(1.0, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-3, -20, 3, -20, 3, 20, -3, 20)
+
+[node name="FloatingGreen" type="StaticBody2D" parent="."]
+position = Vector2(500, 100)
+
+[node name="GreenCollision" type="CollisionShape2D" parent="FloatingGreen"]
+shape = SubResource("green_shape")
+
+[node name="GreenVisual" type="Polygon2D" parent="FloatingGreen"]
+color = Color(0.15, 0.6, 0.15, 1)
+polygon = PackedVector2Array(-30, -3, 30, -3, 30, 3, -30, 3)
+
+[node name="HoleTarget" type="Area2D" parent="."]
+position = Vector2(500, 96)
+script = ExtResource("target_script")
+
+[node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
+shape = SubResource("target_shape")
+
+[node name="OutOfBounds" type="Area2D" parent="."]
+position = Vector2(300, 190)
+script = ExtResource("hazard_script")
+hazard_type = 2
+
+[node name="OOBCollision" type="CollisionShape2D" parent="OutOfBounds"]
+shape = SubResource("oob_shape")

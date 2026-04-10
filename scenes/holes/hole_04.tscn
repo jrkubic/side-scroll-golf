@@ -1,0 +1,82 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
+[ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
+[ext_resource type="PhysicsMaterial" path="res://assets/physics/ice.tres" id="ice_mat"]
+
+[sub_resource type="CircleShape2D" id="target_shape"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(50, 6)
+
+[node name="Hole04" type="Node2D"]
+script = ExtResource("hole_script")
+par = 4
+camera_left = 0
+camera_top = 0
+camera_right = 560
+camera_bottom = 180
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(30, 148)
+
+[node name="Sky" type="Polygon2D" parent="."]
+color = Color(0.5, 0.6, 0.8, 1)
+polygon = PackedVector2Array(0, 0, 560, 0, 560, 180, 0, 180)
+
+[node name="GroundStart" type="StaticBody2D" parent="."]
+
+[node name="GroundStartCollision" type="CollisionPolygon2D" parent="GroundStart"]
+polygon = PackedVector2Array(0, 158, 120, 155, 120, 180, 0, 180)
+
+[node name="GroundStartVisual" type="Polygon2D" parent="GroundStart"]
+color = Color(0.2, 0.55, 0.2, 1)
+polygon = PackedVector2Array(0, 158, 120, 155, 120, 180, 0, 180)
+
+[node name="FloatingPlatform1" type="StaticBody2D" parent="."]
+position = Vector2(200, 130)
+
+[node name="PlatformCollision" type="CollisionShape2D" parent="FloatingPlatform1"]
+shape = SubResource("platform_shape")
+
+[node name="PlatformVisual" type="Polygon2D" parent="FloatingPlatform1"]
+color = Color(0.5, 0.35, 0.2, 1)
+polygon = PackedVector2Array(-25, -3, 25, -3, 25, 3, -25, 3)
+
+[node name="IcePlatform" type="StaticBody2D" parent="."]
+position = Vector2(320, 110)
+physics_material_override = ExtResource("ice_mat")
+
+[node name="IceCollision" type="CollisionShape2D" parent="IcePlatform"]
+shape = SubResource("platform_shape")
+
+[node name="IceVisual" type="Polygon2D" parent="IcePlatform"]
+color = Color(0.7, 0.85, 1.0, 1)
+polygon = PackedVector2Array(-25, -3, 25, -3, 25, 3, -25, 3)
+
+[node name="FloatingPlatform2" type="StaticBody2D" parent="."]
+position = Vector2(430, 120)
+
+[node name="PlatformCollision" type="CollisionShape2D" parent="FloatingPlatform2"]
+shape = SubResource("platform_shape")
+
+[node name="PlatformVisual" type="Polygon2D" parent="FloatingPlatform2"]
+color = Color(0.5, 0.35, 0.2, 1)
+polygon = PackedVector2Array(-25, -3, 25, -3, 25, 3, -25, 3)
+
+[node name="GroundEnd" type="StaticBody2D" parent="."]
+
+[node name="GroundEndCollision" type="CollisionPolygon2D" parent="GroundEnd"]
+polygon = PackedVector2Array(500, 150, 560, 155, 560, 180, 500, 180)
+
+[node name="GroundEndVisual" type="Polygon2D" parent="GroundEnd"]
+color = Color(0.2, 0.55, 0.2, 1)
+polygon = PackedVector2Array(500, 150, 560, 155, 560, 180, 500, 180)
+
+[node name="HoleTarget" type="Area2D" parent="."]
+position = Vector2(530, 148)
+script = ExtResource("target_script")
+
+[node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
+shape = SubResource("target_shape")

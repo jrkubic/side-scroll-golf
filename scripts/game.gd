@@ -16,6 +16,9 @@ var hole_manager: RefCounted = HoleManager.new()
 var hole_scenes: Array[String] = [
 	"res://scenes/holes/hole_01.tscn",
 	"res://scenes/holes/hole_02.tscn",
+	"res://scenes/holes/hole_03.tscn",
+	"res://scenes/holes/hole_04.tscn",
+	"res://scenes/holes/hole_05.tscn",
 ]
 
 
