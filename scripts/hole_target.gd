@@ -1,19 +1,16 @@
 extends Area2D
 
 ## The cup/flag. Draws a cup depression and flag.
-## Creates small rim walls so the ball has to roll in.
+## The terrain has a gap at this position — the cup floor catches the ball.
 
 const CUP_WIDTH: float = 8.0
 const CUP_DEPTH: float = 4.0
 const CUP_COLOR: Color = Color(0.1, 0.1, 0.1)
-const RIM_COLOR: Color = Color(0.3, 0.3, 0.3)
 const FLAG_COLOR: Color = Color(1.0, 0.2, 0.2)
 const POLE_COLOR: Color = Color.WHITE
 
 signal hole_reached
 
-var _left_rim: StaticBody2D
-var _right_rim: StaticBody2D
 var _cup_floor: StaticBody2D
 
 
@@ -25,31 +22,7 @@ func _ready() -> void:
 func _create_cup_geometry() -> void:
 	var half_w := CUP_WIDTH / 2.0
 
-	# Left rim — small angled wall
-	_left_rim = StaticBody2D.new()
-	var left_shape := CollisionPolygon2D.new()
-	left_shape.polygon = PackedVector2Array([
-		Vector2(-half_w - 1, -1),
-		Vector2(-half_w, -1),
-		Vector2(-half_w, CUP_DEPTH),
-		Vector2(-half_w - 1, 0),
-	])
-	_left_rim.add_child(left_shape)
-	add_child(_left_rim)
-
-	# Right rim — small angled wall
-	_right_rim = StaticBody2D.new()
-	var right_shape := CollisionPolygon2D.new()
-	right_shape.polygon = PackedVector2Array([
-		Vector2(half_w, -1),
-		Vector2(half_w + 1, -1),
-		Vector2(half_w + 1, 0),
-		Vector2(half_w, CUP_DEPTH),
-	])
-	_right_rim.add_child(right_shape)
-	add_child(_right_rim)
-
-	# Cup floor
+	# Cup floor only — no rims so ball can roll in freely
 	_cup_floor = StaticBody2D.new()
 	var floor_shape := CollisionPolygon2D.new()
 	floor_shape.polygon = PackedVector2Array([
@@ -65,7 +38,7 @@ func _create_cup_geometry() -> void:
 func _draw() -> void:
 	var half_w := CUP_WIDTH / 2.0
 
-	# Cup depression
+	# Cup depression — dark rectangle below ground level
 	draw_polygon(
 		PackedVector2Array([
 			Vector2(-half_w, 0),
@@ -76,11 +49,7 @@ func _draw() -> void:
 		PackedColorArray([CUP_COLOR])
 	)
 
-	# Rim highlights
-	draw_line(Vector2(-half_w - 1, -1), Vector2(-half_w, 0), RIM_COLOR, 1.0)
-	draw_line(Vector2(half_w, 0), Vector2(half_w + 1, -1), RIM_COLOR, 1.0)
-
-	# Flag pole
+	# Flag pole (extends up from cup)
 	draw_line(Vector2(0, 0), Vector2(0, -10), POLE_COLOR, 1.0)
 
 	# Flag triangle

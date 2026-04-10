@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://jnbsh5cn7tab"]
 
-[ext_resource type="Script" path="res://scripts/ui/scorecard.gd" id="scorecard_script"]
+[ext_resource type="Script" uid="uid://dnf3puxwuqtjp" path="res://scripts/ui/scorecard.gd" id="scorecard_script"]
 
-[node name="Scorecard" type="Control"]
+[node name="Scorecard" type="Control" unique_id=176054695]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("scorecard_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1515145504]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,16 +20,16 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.1, 0.15, 0.1, 1)
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1206807803]
 layout_mode = 1
 offset_left = 60.0
 offset_top = 8.0
 offset_right = 260.0
 offset_bottom = 22.0
-horizontal_alignment = 1
 text = "SCORECARD"
+horizontal_alignment = 1
 
-[node name="ScoreContainer" type="VBoxContainer" parent="."]
+[node name="ScoreContainer" type="VBoxContainer" parent="." unique_id=1065240537]
 layout_mode = 1
 offset_left = 40.0
 offset_top = 30.0
@@ -37,27 +37,27 @@ offset_right = 280.0
 offset_bottom = 130.0
 theme_override_constants/separation = 2
 
-[node name="TotalLabel" type="Label" parent="."]
+[node name="TotalLabel" type="Label" parent="." unique_id=1618913272]
 layout_mode = 1
-offset_left = 40.0
-offset_top = 132.0
-offset_right = 280.0
-offset_bottom = 146.0
-horizontal_alignment = 1
+offset_left = 38.0
+offset_top = 110.0
+offset_right = 278.0
+offset_bottom = 133.0
 text = "Total: 0"
+horizontal_alignment = 1
 
-[node name="PlayAgainButton" type="Button" parent="."]
+[node name="PlayAgainButton" type="Button" parent="." unique_id=676526781]
 layout_mode = 1
-offset_left = 80.0
-offset_top = 155.0
-offset_right = 145.0
-offset_bottom = 168.0
+offset_left = 60.0
+offset_top = 140.0
+offset_right = 148.0
+offset_bottom = 171.0
 text = "Play Again"
 
-[node name="MenuButton" type="Button" parent="."]
+[node name="MenuButton" type="Button" parent="." unique_id=759673455]
 layout_mode = 1
-offset_left = 155.0
-offset_top = 155.0
-offset_right = 210.0
-offset_bottom = 168.0
+offset_left = 175.0
+offset_top = 138.0
+offset_right = 230.0
+offset_bottom = 169.0
 text = "Menu"

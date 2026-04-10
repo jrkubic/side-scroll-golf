@@ -15,6 +15,7 @@ const MAX_STROKES_PER_HOLE: int = 10
 
 var current_hole: Node2D = null
 var hole_manager: RefCounted = HoleManager.new()
+var _hazard_resetting: bool = false
 
 var hole_scenes: Array[String] = [
 	"res://scenes/holes/hole_01.tscn",
@@ -50,6 +51,11 @@ func _process(_delta: float) -> void:
 		power_meter.set_power(shot_controller.get_power_ratio())
 	else:
 		power_meter.hide_meter()
+
+	# Recover ball that fell off-screen
+	if not _hazard_resetting and current_hole and ball.state != ball.State.AT_REST:
+		if ball.global_position.y > current_hole.camera_bottom + 50:
+			_on_hazard_hit()
 
 
 func _load_next_hole() -> void:
@@ -109,10 +115,17 @@ func _on_ball_at_rest() -> void:
 
 
 func _on_hazard_hit() -> void:
+	if _hazard_resetting:
+		return
+	_hazard_resetting = true
+	shot_controller.deactivate()
 	hole_manager.add_stroke()
 	hud.update_strokes(hole_manager.get_current_strokes(), current_hole.par)
+	# Let the ball visually sink/fall for a moment before resetting
+	await get_tree().create_timer(0.5).timeout
 	ball.reset_to_last()
 	shot_controller.activate(ball.global_position)
+	_hazard_resetting = false
 
 
 func _on_hole_reached() -> void:
