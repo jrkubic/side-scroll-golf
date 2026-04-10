@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="game_script"]
 [ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="ball_scene"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/camera_controller.gd" id="camera_script"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="hud_script"]
 [ext_resource type="Script" path="res://scripts/ui/power_meter.gd" id="power_script"]
+[ext_resource type="Script" path="res://scripts/ui/hole_complete_overlay.gd" id="overlay_script"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("game_script")
@@ -53,3 +54,52 @@ offset_top = 120.0
 offset_right = 12.0
 offset_bottom = 170.0
 script = ExtResource("power_script")
+
+[node name="HoleCompleteOverlay" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("overlay_script")
+
+[node name="Background" type="ColorRect" parent="HUD/HoleCompleteOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="HoleLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 260.0
+offset_bottom = 55.0
+horizontal_alignment = 1
+text = "Hole 1"
+
+[node name="NameLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 260.0
+offset_bottom = 80.0
+horizontal_alignment = 1
+text = "Par"
+
+[node name="ScoreLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
+offset_left = 60.0
+offset_top = 85.0
+offset_right = 260.0
+offset_bottom = 100.0
+horizontal_alignment = 1
+text = "3 strokes (Par 3)"
+
+[node name="ContinueLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
+offset_left = 60.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 135.0
+horizontal_alignment = 1
+text = "Press Space to continue..."

@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
+[ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
+
+[sub_resource type="CircleShape2D" id="target_shape"]
+radius = 5.0
+
+[node name="Hole02" type="Node2D"]
+script = ExtResource("hole_script")
+par = 3
+camera_left = 0
+camera_top = 0
+camera_right = 480
+camera_bottom = 180
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(30, 140)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="GroundCollision" type="CollisionPolygon2D" parent="Ground"]
+polygon = PackedVector2Array(0, 160, 80, 155, 160, 145, 240, 150, 320, 155, 400, 145, 480, 160, 480, 180, 0, 180)
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.25, 0.5, 0.2, 1)
+polygon = PackedVector2Array(0, 160, 80, 155, 160, 145, 240, 150, 320, 155, 400, 145, 480, 160, 480, 180, 0, 180)
+
+[node name="Sky" type="Polygon2D" parent="."]
+color = Color(0.4, 0.7, 1.0, 1)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 160, 0, 160)
+
+[node name="HoleTarget" type="Area2D" parent="."]
+position = Vector2(440, 155)
+script = ExtResource("target_script")
+
+[node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
+shape = SubResource("target_shape")
