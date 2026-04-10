@@ -20,6 +20,7 @@ var hole_scenes: Array[String] = [
 
 
 func _ready() -> void:
+	GameData.clear()
 	ball.ball_at_rest.connect(_on_ball_at_rest)
 	ball.ball_shot.connect(_on_ball_shot)
 	shot_controller.shot_taken.connect(_on_shot_taken)
@@ -119,8 +120,5 @@ func _on_continue_pressed() -> void:
 
 
 func _show_scorecard() -> void:
-	# Placeholder — prints to console. Full scorecard comes in Task 10.
-	print("=== SCORECARD ===")
-	for i in hole_manager.strokes_per_hole.size():
-		print("Hole %d: %d strokes (par %d)" % [i + 1, hole_manager.strokes_per_hole[i], hole_manager.pars[i]])
-	print("Total: %d strokes (par %d)" % [hole_manager.get_total_strokes(), hole_manager.get_total_par()])
+	GameData.store_scores(hole_manager.strokes_per_hole, hole_manager.pars)
+	get_tree().change_scene_to_file("res://scenes/scorecard.tscn")
