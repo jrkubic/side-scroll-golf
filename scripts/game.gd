@@ -24,6 +24,9 @@ func _ready() -> void:
 	ball.ball_shot.connect(_on_ball_shot)
 	shot_controller.shot_taken.connect(_on_shot_taken)
 
+	# Set camera to follow ball
+	camera.target = ball
+
 	# Load first hole
 	_load_hole(0)
 
