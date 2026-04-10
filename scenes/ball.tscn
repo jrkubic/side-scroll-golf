@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ball.gd" id="ball_script"]
+
+[sub_resource type="CircleShape2D" id="ball_shape"]
+radius = 3.0
+
+[sub_resource type="PhysicsMaterial" id="ball_physics"]
+bounce = 0.5
+friction = 0.5
+
+[node name="Ball" type="RigidBody2D"]
+physics_material_override = SubResource("ball_physics")
+gravity_scale = 1.0
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 4
+freeze = true
+script = ExtResource("ball_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ball_shape")
