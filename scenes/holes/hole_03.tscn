@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
 [ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
@@ -13,6 +13,9 @@ size = Vector2(60, 15)
 
 [sub_resource type="RectangleShape2D" id="bumper_collision"]
 size = Vector2(6, 20)
+
+[sub_resource type="RectangleShape2D" id="oob_shape"]
+size = Vector2(580, 20)
 
 [node name="Hole03" type="Node2D"]
 script = ExtResource("hole_script")
@@ -76,3 +79,21 @@ script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
 shape = SubResource("target_shape")
+
+[node name="OutOfBounds" type="Area2D" parent="."]
+position = Vector2(250, 200)
+script = ExtResource("hazard_script")
+hazard_type = 2
+
+[node name="OOBCollision" type="CollisionShape2D" parent="OutOfBounds"]
+shape = SubResource("oob_shape")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+
+[node name="WallLeftCollision" type="CollisionPolygon2D" parent="WallLeft"]
+polygon = PackedVector2Array(-5, 0, 0, 0, 0, 180, -5, 180)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+
+[node name="WallRightCollision" type="CollisionPolygon2D" parent="WallRight"]
+polygon = PackedVector2Array(500, 0, 505, 0, 505, 180, 500, 180)

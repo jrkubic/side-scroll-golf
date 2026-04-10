@@ -10,6 +10,8 @@ extends Node2D
 @onready var power_meter: Control = $HUD/PowerMeter
 @onready var hole_complete_overlay: Control = $HUD/HoleCompleteOverlay
 
+const MAX_STROKES_PER_HOLE: int = 10
+
 var current_hole: Node2D = null
 var hole_manager: RefCounted = HoleManager.new()
 
@@ -92,6 +94,9 @@ func _on_ball_shot() -> void:
 
 func _on_ball_at_rest() -> void:
 	if hole_complete_overlay.visible:
+		return
+	if hole_manager.get_current_strokes() >= MAX_STROKES_PER_HOLE:
+		_on_hole_reached()
 		return
 	shot_controller.activate(ball.global_position)
 

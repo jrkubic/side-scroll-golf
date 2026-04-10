@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
 [ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
@@ -9,6 +9,9 @@ radius = 5.0
 
 [sub_resource type="RectangleShape2D" id="water_shape"]
 size = Vector2(40, 10)
+
+[sub_resource type="RectangleShape2D" id="oob_shape"]
+size = Vector2(400, 20)
 
 [node name="Hole01" type="Node2D"]
 script = ExtResource("hole_script")
@@ -52,3 +55,21 @@ shape = SubResource("water_shape")
 [node name="WaterVisual" type="Polygon2D" parent="WaterHazard"]
 color = Color(0.2, 0.4, 0.8, 0.8)
 polygon = PackedVector2Array(-20, -5, 20, -5, 20, 5, -20, 5)
+
+[node name="OutOfBounds" type="Area2D" parent="."]
+position = Vector2(160, 200)
+script = ExtResource("hazard_script")
+hazard_type = 2
+
+[node name="OOBCollision" type="CollisionShape2D" parent="OutOfBounds"]
+shape = SubResource("oob_shape")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+
+[node name="WallLeftCollision" type="CollisionPolygon2D" parent="WallLeft"]
+polygon = PackedVector2Array(-5, 0, 0, 0, 0, 180, -5, 180)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+
+[node name="WallRightCollision" type="CollisionPolygon2D" parent="WallRight"]
+polygon = PackedVector2Array(320, 0, 325, 0, 325, 180, 320, 180)
