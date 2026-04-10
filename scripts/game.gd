@@ -50,6 +50,11 @@ func _load_hole(index: int) -> void:
 	var target: Area2D = current_hole.get_hole_target()
 	target.hole_reached.connect(_on_hole_reached)
 
+	# Connect all hazards in the hole
+	for child in current_hole.get_children():
+		if child is Area2D and child.has_signal("ball_entered_hazard"):
+			child.ball_entered_hazard.connect(_on_hazard_hit)
+
 	# Place ball at spawn point
 	var spawn_pos: Vector2 = current_hole.get_spawn_position()
 	ball.reset_to_position(spawn_pos)
@@ -88,6 +93,13 @@ func _on_ball_shot() -> void:
 
 func _on_ball_at_rest() -> void:
 	# Re-enable aiming at the ball's new position
+	shot_controller.activate(ball.global_position)
+
+
+func _on_hazard_hit() -> void:
+	stroke_count += 1
+	hud.update_strokes(stroke_count, current_hole.par)
+	ball.reset_to_last()
 	shot_controller.activate(ball.global_position)
 
 

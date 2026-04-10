@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/hole.gd" id="hole_script"]
 [ext_resource type="Script" path="res://scripts/hole_target.gd" id="target_script"]
+[ext_resource type="Script" path="res://scripts/hazard.gd" id="hazard_script"]
 
 [sub_resource type="CircleShape2D" id="target_shape"]
 radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="water_shape"]
+size = Vector2(40, 10)
 
 [node name="Hole01" type="Node2D"]
 script = ExtResource("hole_script")
@@ -36,3 +40,15 @@ script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
 shape = SubResource("target_shape")
+
+[node name="WaterHazard" type="Area2D" parent="."]
+position = Vector2(160, 165)
+script = ExtResource("hazard_script")
+hazard_type = 0
+
+[node name="WaterCollision" type="CollisionShape2D" parent="WaterHazard"]
+shape = SubResource("water_shape")
+
+[node name="WaterVisual" type="Polygon2D" parent="WaterHazard"]
+color = Color(0.2, 0.4, 0.8, 0.8)
+polygon = PackedVector2Array(-20, -5, 20, -5, 20, 5, -20, 5)
