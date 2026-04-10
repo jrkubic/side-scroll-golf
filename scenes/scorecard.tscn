@@ -50,14 +50,14 @@ text = "Total: 0"
 layout_mode = 1
 offset_left = 80.0
 offset_top = 155.0
-offset_right = 160.0
-offset_bottom = 170.0
+offset_right = 145.0
+offset_bottom = 168.0
 text = "Play Again"
 
 [node name="MenuButton" type="Button" parent="."]
 layout_mode = 1
-offset_left = 170.0
+offset_left = 155.0
 offset_top = 155.0
-offset_right = 240.0
-offset_bottom = 170.0
+offset_right = 210.0
+offset_bottom = 168.0
 text = "Menu"

@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/hazard.gd" id="hazard_script"]
 
 [sub_resource type="CircleShape2D" id="target_shape"]
-radius = 5.0
+radius = 2.5
 
 [sub_resource type="RectangleShape2D" id="oob_shape"]
 size = Vector2(560, 20)
@@ -19,23 +19,23 @@ camera_right = 480
 camera_bottom = 180
 
 [node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(30, 140)
+position = Vector2(30, 168)
 
 [node name="Ground" type="StaticBody2D" parent="."]
 
 [node name="GroundCollision" type="CollisionPolygon2D" parent="Ground"]
-polygon = PackedVector2Array(0, 160, 80, 155, 160, 145, 240, 150, 320, 155, 400, 145, 480, 160, 480, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 80, 168, 160, 163, 240, 165, 320, 168, 400, 163, 480, 170, 480, 180, 0, 180)
 
 [node name="GroundVisual" type="Polygon2D" parent="Ground"]
 color = Color(0.25, 0.5, 0.2, 1)
-polygon = PackedVector2Array(0, 160, 80, 155, 160, 145, 240, 150, 320, 155, 400, 145, 480, 160, 480, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 80, 168, 160, 163, 240, 165, 320, 168, 400, 163, 480, 170, 480, 180, 0, 180)
 
 [node name="Sky" type="Polygon2D" parent="."]
 color = Color(0.4, 0.7, 1.0, 1)
-polygon = PackedVector2Array(0, 0, 480, 0, 480, 160, 0, 160)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 163, 0, 163)
 
 [node name="HoleTarget" type="Area2D" parent="."]
-position = Vector2(440, 155)
+position = Vector2(440, 168)
 script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]

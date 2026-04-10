@@ -13,5 +13,6 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
-func _on_body_entered(_body: Node2D) -> void:
-	ball_entered_hazard.emit()
+func _on_body_entered(body: Node2D) -> void:
+	if body is RigidBody2D:
+		ball_entered_hazard.emit()

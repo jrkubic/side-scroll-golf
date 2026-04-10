@@ -10,7 +10,7 @@ const REST_TIME_REQUIRED: float = 0.5
 const ROLLING_DAMPING: float = 3.0
 const AIRBORNE_DAMPING: float = 0.0
 const AT_REST_DAMPING: float = 10.0
-const BALL_RADIUS: float = 3.0
+const BALL_RADIUS: float = 1.5
 const BALL_COLOR: Color = Color.WHITE
 
 var state: State = State.AT_REST

@@ -34,25 +34,25 @@ grow_vertical = 2
 script = ExtResource("hud_script")
 
 [node name="HoleLabel" type="Label" parent="HUD/HUDControl"]
-offset_left = 4.0
+offset_left = 2.0
 offset_top = 2.0
-offset_right = 100.0
-offset_bottom = 14.0
+offset_right = 60.0
+offset_bottom = 12.0
 text = "Hole 1"
 
 [node name="StrokeLabel" type="Label" parent="HUD/HUDControl"]
-offset_left = 180.0
+offset_left = 200.0
 offset_top = 2.0
-offset_right = 316.0
-offset_bottom = 14.0
+offset_right = 318.0
+offset_bottom = 12.0
 horizontal_alignment = 2
 text = "Strokes: 0  |  Par: 3"
 
 [node name="PowerMeter" type="Control" parent="HUD"]
-offset_left = 4.0
-offset_top = 120.0
-offset_right = 12.0
-offset_bottom = 170.0
+offset_left = 2.0
+offset_top = 148.0
+offset_right = 6.0
+offset_bottom = 173.0
 script = ExtResource("power_script")
 
 [node name="HoleCompleteOverlay" type="Control" parent="HUD"]
@@ -73,33 +73,33 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.7)
 
 [node name="HoleLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
-offset_left = 60.0
-offset_top = 40.0
-offset_right = 260.0
-offset_bottom = 55.0
+offset_left = 80.0
+offset_top = 55.0
+offset_right = 240.0
+offset_bottom = 68.0
 horizontal_alignment = 1
 text = "Hole 1"
 
 [node name="NameLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
-offset_left = 60.0
-offset_top = 60.0
-offset_right = 260.0
-offset_bottom = 80.0
+offset_left = 80.0
+offset_top = 72.0
+offset_right = 240.0
+offset_bottom = 85.0
 horizontal_alignment = 1
 text = "Par"
 
 [node name="ScoreLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
-offset_left = 60.0
-offset_top = 85.0
-offset_right = 260.0
-offset_bottom = 100.0
+offset_left = 80.0
+offset_top = 89.0
+offset_right = 240.0
+offset_bottom = 102.0
 horizontal_alignment = 1
 text = "3 strokes (Par 3)"
 
 [node name="ContinueLabel" type="Label" parent="HUD/HoleCompleteOverlay"]
-offset_left = 60.0
-offset_top = 120.0
-offset_right = 260.0
-offset_bottom = 135.0
+offset_left = 80.0
+offset_top = 115.0
+offset_right = 240.0
+offset_bottom = 128.0
 horizontal_alignment = 1
 text = "Press Space to continue..."

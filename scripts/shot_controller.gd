@@ -7,9 +7,9 @@ extends Node2D
 const MAX_POWER: float = 300.0
 const AIM_ROTATE_SPEED: float = 2.0
 const POWER_OSCILLATE_SPEED: float = 1.5
-const AIM_LINE_LENGTH: float = 40.0
-const AIM_LINE_SEGMENT: float = 3.0
-const AIM_LINE_GAP: float = 2.0
+const AIM_LINE_LENGTH: float = 20.0
+const AIM_LINE_SEGMENT: float = 1.5
+const AIM_LINE_GAP: float = 1.0
 const AIM_LINE_COLOR: Color = Color(1, 1, 1, 0.7)
 const AIM_LINE_WIDTH: float = 1.0
 
@@ -67,7 +67,7 @@ func _draw() -> void:
 	if is_charging:
 		var power_ratio := current_power / MAX_POWER
 		var indicator_color := Color(1.0, 1.0 - power_ratio, 0.0)
-		var indicator_length := power_ratio * 15.0
+		var indicator_length := power_ratio * 8.0
 		draw_line(
 			direction * (AIM_LINE_LENGTH + 2),
 			direction * (AIM_LINE_LENGTH + 2 + indicator_length),

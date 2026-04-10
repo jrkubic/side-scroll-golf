@@ -2,8 +2,8 @@ extends Control
 
 ## Vertical power meter bar. Shows fill level during charging.
 
-const BAR_WIDTH: float = 8.0
-const BAR_HEIGHT: float = 50.0
+const BAR_WIDTH: float = 4.0
+const BAR_HEIGHT: float = 25.0
 const BG_COLOR: Color = Color(0.2, 0.2, 0.2, 0.8)
 const BORDER_COLOR: Color = Color(0.6, 0.6, 0.6, 0.8)
 

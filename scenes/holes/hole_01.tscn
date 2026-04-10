@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://scripts/hazard.gd" id="hazard_script"]
 
 [sub_resource type="CircleShape2D" id="target_shape"]
-radius = 5.0
+radius = 2.5
 
 [sub_resource type="RectangleShape2D" id="water_shape"]
-size = Vector2(40, 10)
+size = Vector2(20, 5)
 
 [sub_resource type="RectangleShape2D" id="oob_shape"]
 size = Vector2(400, 20)
@@ -22,30 +22,30 @@ camera_right = 320
 camera_bottom = 180
 
 [node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(30, 155)
+position = Vector2(30, 168)
 
 [node name="Ground" type="StaticBody2D" parent="."]
 
 [node name="GroundCollision" type="CollisionPolygon2D" parent="Ground"]
-polygon = PackedVector2Array(0, 160, 320, 160, 320, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 320, 170, 320, 180, 0, 180)
 
 [node name="GroundVisual" type="Polygon2D" parent="Ground"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(0, 160, 320, 160, 320, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 320, 170, 320, 180, 0, 180)
 
 [node name="Sky" type="Polygon2D" parent="."]
 color = Color(0.4, 0.7, 1.0, 1)
-polygon = PackedVector2Array(0, 0, 320, 0, 320, 160, 0, 160)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 170, 0, 170)
 
 [node name="HoleTarget" type="Area2D" parent="."]
-position = Vector2(280, 157)
+position = Vector2(280, 168)
 script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]
 shape = SubResource("target_shape")
 
 [node name="WaterHazard" type="Area2D" parent="."]
-position = Vector2(160, 165)
+position = Vector2(160, 173)
 script = ExtResource("hazard_script")
 hazard_type = 0
 
@@ -54,7 +54,7 @@ shape = SubResource("water_shape")
 
 [node name="WaterVisual" type="Polygon2D" parent="WaterHazard"]
 color = Color(0.2, 0.4, 0.8, 0.8)
-polygon = PackedVector2Array(-20, -5, 20, -5, 20, 5, -20, 5)
+polygon = PackedVector2Array(-10, -3, 10, -3, 10, 3, -10, 3)
 
 [node name="OutOfBounds" type="Area2D" parent="."]
 position = Vector2(160, 200)

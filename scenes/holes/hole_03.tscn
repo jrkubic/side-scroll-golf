@@ -6,13 +6,13 @@
 [ext_resource type="PhysicsMaterial" path="res://assets/physics/bouncy.tres" id="bouncy_mat"]
 
 [sub_resource type="CircleShape2D" id="target_shape"]
-radius = 5.0
+radius = 2.5
 
 [sub_resource type="RectangleShape2D" id="water_shape"]
-size = Vector2(60, 15)
+size = Vector2(30, 8)
 
 [sub_resource type="RectangleShape2D" id="bumper_collision"]
-size = Vector2(6, 20)
+size = Vector2(3, 10)
 
 [sub_resource type="RectangleShape2D" id="oob_shape"]
 size = Vector2(580, 20)
@@ -26,32 +26,32 @@ camera_right = 500
 camera_bottom = 180
 
 [node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(30, 140)
+position = Vector2(30, 166)
 
 [node name="Sky" type="Polygon2D" parent="."]
 color = Color(0.35, 0.65, 0.95, 1)
-polygon = PackedVector2Array(0, 0, 500, 0, 500, 180, 0, 180)
+polygon = PackedVector2Array(0, 0, 500, 0, 500, 164, 0, 164)
 
 [node name="GroundLeft" type="StaticBody2D" parent="."]
 
 [node name="GroundLeftCollision" type="CollisionPolygon2D" parent="GroundLeft"]
-polygon = PackedVector2Array(0, 155, 100, 150, 170, 148, 170, 180, 0, 180)
+polygon = PackedVector2Array(0, 168, 100, 165, 170, 164, 170, 180, 0, 180)
 
 [node name="GroundLeftVisual" type="Polygon2D" parent="GroundLeft"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(0, 155, 100, 150, 170, 148, 170, 180, 0, 180)
+polygon = PackedVector2Array(0, 168, 100, 165, 170, 164, 170, 180, 0, 180)
 
 [node name="GroundRight" type="StaticBody2D" parent="."]
 
 [node name="GroundRightCollision" type="CollisionPolygon2D" parent="GroundRight"]
-polygon = PackedVector2Array(330, 148, 400, 152, 500, 158, 500, 180, 330, 180)
+polygon = PackedVector2Array(330, 164, 400, 166, 500, 169, 500, 180, 330, 180)
 
 [node name="GroundRightVisual" type="Polygon2D" parent="GroundRight"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(330, 148, 400, 152, 500, 158, 500, 180, 330, 180)
+polygon = PackedVector2Array(330, 164, 400, 166, 500, 169, 500, 180, 330, 180)
 
 [node name="WaterHazard" type="Area2D" parent="."]
-position = Vector2(250, 167)
+position = Vector2(250, 174)
 script = ExtResource("hazard_script")
 hazard_type = 0
 
@@ -60,10 +60,10 @@ shape = SubResource("water_shape")
 
 [node name="WaterVisual" type="Polygon2D" parent="WaterHazard"]
 color = Color(0.2, 0.4, 0.8, 0.8)
-polygon = PackedVector2Array(-30, -8, 30, -8, 30, 8, -30, 8)
+polygon = PackedVector2Array(-15, -4, 15, -4, 15, 4, -15, 4)
 
 [node name="Bumper" type="StaticBody2D" parent="."]
-position = Vector2(150, 138)
+position = Vector2(150, 159)
 physics_material_override = ExtResource("bouncy_mat")
 
 [node name="BumperCollision" type="CollisionShape2D" parent="Bumper"]
@@ -71,10 +71,10 @@ shape = SubResource("bumper_collision")
 
 [node name="BumperVisual" type="Polygon2D" parent="Bumper"]
 color = Color(1.0, 0.4, 0.4, 1)
-polygon = PackedVector2Array(-3, -10, 3, -10, 3, 10, -3, 10)
+polygon = PackedVector2Array(-2, -5, 2, -5, 2, 5, -2, 5)
 
 [node name="HoleTarget" type="Area2D" parent="."]
-position = Vector2(460, 155)
+position = Vector2(460, 168)
 script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]

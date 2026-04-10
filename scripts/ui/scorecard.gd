@@ -68,7 +68,7 @@ func _add_row(hole: String, par: String, strokes: String, diff: String, color: C
 		var label := Label.new()
 		label.text = text
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.custom_minimum_size = Vector2(40, 12)
+		label.custom_minimum_size = Vector2(30, 10)
 		label.add_theme_color_override("font_color", color)
 		row.add_child(label)
 

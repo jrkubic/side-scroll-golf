@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ball.gd" id="ball_script"]
 
 [sub_resource type="CircleShape2D" id="ball_shape"]
-radius = 3.0
+radius = 1.5
 
 [sub_resource type="PhysicsMaterial" id="ball_physics"]
 bounce = 0.5
