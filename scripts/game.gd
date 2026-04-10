@@ -9,6 +9,7 @@ extends Node2D
 @onready var hud: Control = $HUD/HUDControl
 @onready var power_meter: Control = $HUD/PowerMeter
 @onready var hole_complete_overlay: Control = $HUD/HoleCompleteOverlay
+@onready var pause_menu: Control = $HUD/PauseMenu
 
 const MAX_STROKES_PER_HOLE: int = 10
 
@@ -32,6 +33,12 @@ func _ready() -> void:
 	hole_complete_overlay.continue_pressed.connect(_on_continue_pressed)
 	hole_complete_overlay.visible = false
 	camera.target = ball
+
+	# Pause menu
+	pause_menu.resume_pressed.connect(_on_resume)
+	pause_menu.restart_hole_pressed.connect(_on_restart_hole)
+	pause_menu.restart_course_pressed.connect(_on_restart_course)
+	pause_menu.quit_pressed.connect(_on_quit)
 
 	hole_manager.setup(hole_scenes)
 	_load_next_hole()
@@ -130,3 +137,31 @@ func _on_continue_pressed() -> void:
 func _show_scorecard() -> void:
 	GameData.store_scores(hole_manager.strokes_per_hole, hole_manager.pars)
 	get_tree().change_scene_to_file("res://scenes/scorecard.tscn")
+
+
+func _on_resume() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+
+
+func _on_restart_hole() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+	# Reset current hole strokes and reload ball at spawn
+	hole_manager.strokes_per_hole[hole_manager.current_index] = 0
+	var spawn_pos: Vector2 = current_hole.get_spawn_position()
+	ball.reset_to_position(spawn_pos)
+	shot_controller.deactivate()
+	hud.update_strokes(0, current_hole.par)
+	shot_controller.activate(ball.global_position)
+
+
+func _on_restart_course() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _on_quit() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

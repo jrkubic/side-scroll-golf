@@ -11,4 +11,4 @@ func update_hole(hole_number: int, par: int) -> void:
 
 
 func update_strokes(strokes: int, par: int) -> void:
-	stroke_label.text = "Strokes: %d  |  Par: %d" % [strokes, par]
+	stroke_label.text = "Strokes: %d | Par: %d" % [strokes, par]

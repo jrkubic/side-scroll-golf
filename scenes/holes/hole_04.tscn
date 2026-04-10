@@ -32,11 +32,11 @@ polygon = PackedVector2Array(0, 0, 560, 0, 560, 165, 0, 165)
 [node name="GroundStart" type="StaticBody2D" parent="."]
 
 [node name="GroundStartCollision" type="CollisionPolygon2D" parent="GroundStart"]
-polygon = PackedVector2Array(0, 169, 120, 168, 120, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 100, 170, 120, 168, 120, 180, 0, 180)
 
 [node name="GroundStartVisual" type="Polygon2D" parent="GroundStart"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(0, 169, 120, 168, 120, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 100, 170, 120, 168, 120, 180, 0, 180)
 
 [node name="FloatingPlatform1" type="StaticBody2D" parent="."]
 position = Vector2(200, 155)
@@ -69,17 +69,26 @@ shape = SubResource("platform_shape")
 color = Color(0.5, 0.35, 0.2, 1)
 polygon = PackedVector2Array(-13, -2, 13, -2, 13, 2, -13, 2)
 
-[node name="GroundEnd" type="StaticBody2D" parent="."]
+[node name="GroundEnd1" type="StaticBody2D" parent="."]
 
-[node name="GroundEndCollision" type="CollisionPolygon2D" parent="GroundEnd"]
-polygon = PackedVector2Array(500, 165, 560, 168, 560, 180, 500, 180)
+[node name="GroundEnd1Collision" type="CollisionPolygon2D" parent="GroundEnd1"]
+polygon = PackedVector2Array(500, 165, 526, 167, 526, 180, 500, 180)
 
-[node name="GroundEndVisual" type="Polygon2D" parent="GroundEnd"]
+[node name="GroundEnd1Visual" type="Polygon2D" parent="GroundEnd1"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(500, 165, 560, 168, 560, 180, 500, 180)
+polygon = PackedVector2Array(500, 165, 526, 167, 526, 180, 500, 180)
+
+[node name="GroundEnd2" type="StaticBody2D" parent="."]
+
+[node name="GroundEnd2Collision" type="CollisionPolygon2D" parent="GroundEnd2"]
+polygon = PackedVector2Array(534, 167, 560, 168, 560, 180, 534, 180)
+
+[node name="GroundEnd2Visual" type="Polygon2D" parent="GroundEnd2"]
+color = Color(0.2, 0.55, 0.2, 1)
+polygon = PackedVector2Array(534, 167, 560, 168, 560, 180, 534, 180)
 
 [node name="HoleTarget" type="Area2D" parent="."]
-position = Vector2(530, 166)
+position = Vector2(530, 167)
 script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]

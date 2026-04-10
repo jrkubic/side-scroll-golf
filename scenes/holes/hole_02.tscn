@@ -21,21 +21,30 @@ camera_bottom = 180
 [node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(30, 168)
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="GroundLeft" type="StaticBody2D" parent="."]
 
-[node name="GroundCollision" type="CollisionPolygon2D" parent="Ground"]
-polygon = PackedVector2Array(0, 170, 80, 168, 160, 163, 240, 165, 320, 168, 400, 163, 480, 170, 480, 180, 0, 180)
+[node name="GroundLeftCollision" type="CollisionPolygon2D" parent="GroundLeft"]
+polygon = PackedVector2Array(0, 170, 60, 170, 80, 163, 120, 165, 200, 165, 220, 163, 280, 168, 300, 163, 360, 168, 400, 163, 436, 167, 436, 180, 0, 180)
 
-[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+[node name="GroundLeftVisual" type="Polygon2D" parent="GroundLeft"]
 color = Color(0.25, 0.5, 0.2, 1)
-polygon = PackedVector2Array(0, 170, 80, 168, 160, 163, 240, 165, 320, 168, 400, 163, 480, 170, 480, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 60, 170, 80, 163, 120, 165, 200, 165, 220, 163, 280, 168, 300, 163, 360, 168, 400, 163, 436, 167, 436, 180, 0, 180)
+
+[node name="GroundRight" type="StaticBody2D" parent="."]
+
+[node name="GroundRightCollision" type="CollisionPolygon2D" parent="GroundRight"]
+polygon = PackedVector2Array(444, 167, 480, 170, 480, 180, 444, 180)
+
+[node name="GroundRightVisual" type="Polygon2D" parent="GroundRight"]
+color = Color(0.25, 0.5, 0.2, 1)
+polygon = PackedVector2Array(444, 167, 480, 170, 480, 180, 444, 180)
 
 [node name="Sky" type="Polygon2D" parent="."]
 color = Color(0.4, 0.7, 1.0, 1)
 polygon = PackedVector2Array(0, 0, 480, 0, 480, 163, 0, 163)
 
 [node name="HoleTarget" type="Area2D" parent="."]
-position = Vector2(440, 168)
+position = Vector2(440, 167)
 script = ExtResource("target_script")
 
 [node name="TargetCollision" type="CollisionShape2D" parent="HoleTarget"]

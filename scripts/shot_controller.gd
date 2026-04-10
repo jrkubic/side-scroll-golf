@@ -18,6 +18,7 @@ var current_power: float = 0.0
 var is_active: bool = false
 var is_charging: bool = false
 var _power_direction: float = 1.0
+var _last_mouse_pos: Vector2 = Vector2.ZERO
 
 signal shot_taken(direction: Vector2, power: float)
 
@@ -27,10 +28,21 @@ func _process(delta: float) -> void:
 		return
 
 	if not is_charging:
-		if Input.is_action_pressed("ui_right"):
+		# Keyboard aiming: arrows + A/D
+		if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
 			aim_angle += AIM_ROTATE_SPEED * delta
-		if Input.is_action_pressed("ui_left"):
+		if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
 			aim_angle -= AIM_ROTATE_SPEED * delta
+
+		# Mouse aiming: aim follows cursor when mouse moves
+		var mouse_pos := get_global_mouse_position()
+		if mouse_pos != _last_mouse_pos:
+			_last_mouse_pos = mouse_pos
+			var to_mouse := mouse_pos - global_position
+			var mouse_angle := to_mouse.angle()
+			if mouse_angle >= -PI and mouse_angle <= 0.0:
+				aim_angle = mouse_angle
+
 		aim_angle = clampf(aim_angle, -PI, 0.0)
 
 		if Input.is_action_just_pressed("ui_accept"):

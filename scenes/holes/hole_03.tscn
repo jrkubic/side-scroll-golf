@@ -35,20 +35,29 @@ polygon = PackedVector2Array(0, 0, 500, 0, 500, 164, 0, 164)
 [node name="GroundLeft" type="StaticBody2D" parent="."]
 
 [node name="GroundLeftCollision" type="CollisionPolygon2D" parent="GroundLeft"]
-polygon = PackedVector2Array(0, 168, 100, 165, 170, 164, 170, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 80, 170, 100, 164, 170, 164, 170, 180, 0, 180)
 
 [node name="GroundLeftVisual" type="Polygon2D" parent="GroundLeft"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(0, 168, 100, 165, 170, 164, 170, 180, 0, 180)
+polygon = PackedVector2Array(0, 170, 80, 170, 100, 164, 170, 164, 170, 180, 0, 180)
 
-[node name="GroundRight" type="StaticBody2D" parent="."]
+[node name="GroundRight1" type="StaticBody2D" parent="."]
 
-[node name="GroundRightCollision" type="CollisionPolygon2D" parent="GroundRight"]
-polygon = PackedVector2Array(330, 164, 400, 166, 500, 169, 500, 180, 330, 180)
+[node name="GroundRight1Collision" type="CollisionPolygon2D" parent="GroundRight1"]
+polygon = PackedVector2Array(330, 164, 350, 164, 370, 168, 456, 168, 456, 180, 330, 180)
 
-[node name="GroundRightVisual" type="Polygon2D" parent="GroundRight"]
+[node name="GroundRight1Visual" type="Polygon2D" parent="GroundRight1"]
 color = Color(0.2, 0.55, 0.2, 1)
-polygon = PackedVector2Array(330, 164, 400, 166, 500, 169, 500, 180, 330, 180)
+polygon = PackedVector2Array(330, 164, 350, 164, 370, 168, 456, 168, 456, 180, 330, 180)
+
+[node name="GroundRight2" type="StaticBody2D" parent="."]
+
+[node name="GroundRight2Collision" type="CollisionPolygon2D" parent="GroundRight2"]
+polygon = PackedVector2Array(464, 168, 500, 169, 500, 180, 464, 180)
+
+[node name="GroundRight2Visual" type="Polygon2D" parent="GroundRight2"]
+color = Color(0.2, 0.55, 0.2, 1)
+polygon = PackedVector2Array(464, 168, 500, 169, 500, 180, 464, 180)
 
 [node name="WaterHazard" type="Area2D" parent="."]
 position = Vector2(250, 174)
